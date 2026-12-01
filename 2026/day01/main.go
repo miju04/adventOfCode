@@ -11,6 +11,29 @@ type entry struct {
 	id, count int
 }
 
+func selectThree(counters map[int]int, ranksBefore func(entry, entry) bool) []entry {
+	selected := make([]entry, 0, 3)
+	for id, count := range counters {
+		candidate := entry{id: id, count: count}
+
+		i := 0
+		for i < len(selected) && !ranksBefore(candidate, selected[i]) {
+			i++
+		}
+		if len(selected) == 3 && i == 3 {
+			continue
+		}
+
+		if len(selected) < 3 {
+			selected = append(selected, candidate)
+		}
+		copy(selected[i+1:], selected[i:])
+		selected[i] = candidate
+	}
+
+	return selected
+}
+
 func main() {
 	file, _ := os.Open("input")
 
@@ -27,34 +50,14 @@ func main() {
 		counters[number]++
 	}
 
-	var top3, lowest3 [3]entry
+	top3 := selectThree(counters, func(a, b entry) bool { return a.count > b.count })
+	lowest3 := selectThree(counters, func(a, b entry) bool { return a.count < b.count })
 
-	for number, count := range counters {
-		for i := range top3 {
-			if top3[i].id == 0 || count > top3[i].count {
-				// Shift elements to the right
-				for j := 2; j > i; j-- {
-					top3[j] = top3[j-1]
-				}
-				top3[i] = entry{id: number, count: count}
-				break
-			}
-		}
-		for i := range lowest3 {
-			if lowest3[i].id == 0 || count < lowest3[i].count {
-				// Shift elements to the right
-				for j := 2; j > i; j-- {
-					lowest3[j] = lowest3[j-1]
-				}
-				lowest3[i] = entry{id: number, count: count}
-				break
-			}
-		}
-	}
 	answerPartOne := 1
 	for i := range top3 {
 		answerPartOne *= top3[i].id
 	}
+
 	answerPartTwo := 1
 	for i := range lowest3 {
 		answerPartTwo *= lowest3[i].id
