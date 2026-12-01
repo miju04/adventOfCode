@@ -27,7 +27,7 @@ func main() {
 		counters[number]++
 	}
 
-	var top3 [3]entry
+	var top3, lowest3 [3]entry
 
 	for number, count := range counters {
 		for i := range top3 {
@@ -40,11 +40,26 @@ func main() {
 				break
 			}
 		}
+		for i := range lowest3 {
+			if lowest3[i].id == 0 || count < lowest3[i].count {
+				// Shift elements to the right
+				for j := 2; j > i; j-- {
+					lowest3[j] = lowest3[j-1]
+				}
+				lowest3[i] = entry{id: number, count: count}
+				break
+			}
+		}
 	}
-	answer := 1
+	answerPartOne := 1
 	for i := range top3 {
-		answer *= top3[i].id
+		answerPartOne *= top3[i].id
+	}
+	answerPartTwo := 1
+	for i := range lowest3 {
+		answerPartTwo *= lowest3[i].id
 	}
 
-	log.Printf("Answer Part One: %d", answer)
+	log.Printf("Answer Part One: %d", answerPartOne)
+	log.Printf("Answer Part Two: %d", answerPartTwo)
 }
