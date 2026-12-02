@@ -1,0 +1,14 @@
+2026/day02/main.go
+  h_88f93c8f0f7def 17-24,29,31,34,36,40-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8bd1c9e02e8949c819a4ae3a39f3c02a29100752",
+  "prompts": {},
+  "humans": {
+    "h_88f93c8f0f7def": {
+      "author": "Miká Juznik <77588816+miju04@users.noreply.github.com>"
+    }
+  }
+}
